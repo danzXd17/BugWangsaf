@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>danzX</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+    body {
+      background: radial-gradient(circle at top, #0f2027, #203a43, #2c5364);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .container {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 20px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 360px;
+      text-align: center;
+      box-shadow: 0px 0px 15px rgba(0,0,0,0.7);
+      opacity: 0;
+      transform: scale(0.95);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      position: absolute;
+    }
+    .active {
+      opacity: 1;
+      transform: scale(1);
+      z-index: 1;
+    }
+    h2 {
+      color: #19c3ff;
+      margin-bottom: 15px;
+    }
+    input {
+      width: 90%;
+      padding: 12px;
+      border: 2px solid #19c3ff;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      font-size: 16px;
+      background: transparent;
+      color: white;
+      text-align: center;
+    }
+    button {
+      width: 90%;
+      padding: 12px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      transform: scale(1.05);
+    }
+    .btn-blue {
+      background: #19c3ff;
+      color: black;
+    }
+    .btn-green {
+      background: #00c851;
+      color: white;
+    }
+    .info-box {
+      margin-top: 15px;
+      border: 2px solid #19c3ff;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: left;
+      font-size: 14px;
+      opacity: 0;
+      max-height: 0;
+      overflow: hidden;
+      transition: opacity 0.6s ease, max-height 0.6s ease;
+    }
+    .info-box.show {
+      opacity: 1;
+      max-height: 300px;
+    }
+    .status {
+      margin-top: 12px;
+      font-size: 14px;
+    }
+    .status span {
+      color: #00c851;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <!-- Halaman Login -->
+  <div class="container active" id="loginPage">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button class="btn-blue" onclick="login()">Masuk</button>
+  </div>
+
+  <!-- Halaman Utama -->
+  <div class="container" id="mainPage">
+    <h2>danzXcrash</h2>
+    <input type="text" id="number" placeholder="Masukkan Nomor">
+    <button class="btn-blue" onclick="setProgress('Ghost Delay')">Ghost Delay</button>
+    <button class="btn-blue" onclick="setProgress('Delay iPhone')">Delay iPhone</button>
+    <button class="btn-blue" onclick="setProgress('Delay Android')">Delay Android</button>
+
+    <!-- Info box sembunyi dulu -->
+    <div class="info-box" id="infoBox">
+      ⇔ <b>Target</b><br>
+      <span id="targetNumber" style="color:#00ff66;">-</span><br><br>
+      ⇔ <b>Developer</b><br>
+      @danzX<br><br>
+      ⇔ <b>Progress</b><br>
+      <span id="progress" style="color:#00ff66;">-</span>
+    </div>
+
+    <div class="status">
+      Status: <span>Server Aktif</span><br>
+      Selamat datang, user!
+    </div>
+    <button class="btn-green" onclick="logout()">Logout</button>
+  </div>
+
+  <script>
+    function login() {
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+
+      if(user === "danzX" && pass === "1234"){ 
+        switchPage("loginPage", "mainPage");
+      } else {
+        alert("Username atau Password salah!");
+      }
+    }
+
+    function setProgress(action) {
+      const number = document.getElementById("number").value;
+      if(number.trim() === ""){
+        alert("Masukkan nomor dulu!");
+        return;
+      }
+
+      // isi target dan progress
+      document.getElementById("targetNumber").innerText = number;
+      document.getElementById("progress").innerText = "Sukses send " + action;
+
+      // tampilkan info-box
+      document.getElementById("infoBox").classList.add("show");
+    }
+
+    function logout() {
+      switchPage("mainPage", "loginPage");
+      document.getElementById("username").value = "";
+      document.getElementById("password").value = "";
+      document.getElementById("number").value = "";
+      document.getElementById("infoBox").classList.remove("show");
+    }
+
+    function switchPage(hideId, showId){
+      document.getElementById(hideId).classList.remove("active");
+      setTimeout(()=>{
+        document.getElementById(hideId).style.zIndex = "0";
+        document.getElementById(showId).classList.add("active");
+      }, 300);
+    }
+  </script>
+</body>
+</html>
